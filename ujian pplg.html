@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ujian pplg</title>
+</head>
+<body>
+    <script>
+          
+
+		let Jumlah_Pembeli= 2;
+    	let Pembeli = [];
+    	let Harga_buku = 5000;
+    	let Total_pendapatan = 0;
+		
+
+    	for (let i = 1; i <= Jumlah_Pembeli; i++) {
+        	let nama = prompt(`Pembeli ke - ${i}`);
+			console.log (`Nama pembeli : ${nama}`)
+
+        	let jumlahBuku = parseInt(prompt("Jumlah buku yang di beli :"));
+
+        	let totalSebelumDiskon = jumlahBuku * Harga_buku;
+        	let diskon = 0;
+
+        	if (jumlahBuku <= 100) {
+            	diskon = 0;
+        	}
+			else if (jumlahBuku <= 200) {
+            	let diskon_Pertama = (100 * Harga_buku) * 0.05;
+            	let sisa_Buku = jumlahBuku - 100;
+            	let sisaDiskon = (sisa_Buku * Harga_buku) * 0.15;
+            	diskon = diskon_Pertama + sisaDiskon;
+        	}
+			else {
+           		let diskon_Pertama = (100 * Harga_buku) * 0.07;
+           		let diskon_Kedua = (100 * Harga_buku) * 0.17;
+            	let sisa_Buku = jumlahBuku - 200;
+            	let sisaDiskon = (sisa_Buku* Harga_buku) * 0.27;
+            	diskon = diskon_Pertama + diskon_Kedua + sisaDiskon;
+        	}
+
+
+        	let totalSetelahDiskon = totalSebelumDiskon - diskon;
+
+       		Total_pendapatan += totalSetelahDiskon;
+			Pembeli.push({
+          	  	nama: nama,
+           		Jumlah_Pembeli: jumlahBuku,
+            	totalSetelahDiskon: totalSetelahDiskon
+        	});
+
+    		console.log("=== REKAPAN ===")
+        	console.log(`Jumlah Buku yang di beli : ${jumlahBuku}`);
+        	console.log(`Total pendapatan : ${Total_pendapatan.toLocaleString(`id-ID`)}`);
+			console.log(`Total bayar:  ${totalSetelahDiskon.toLocaleString(`id-Id`)}`);
+    	}
+
+
+    </script>
+</body>
+</html>
